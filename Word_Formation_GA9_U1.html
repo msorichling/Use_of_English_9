@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Formation Übungen (Unit 1)</title>
+    
+    <!-- Google Font für handschriftliche Überschrift & saubere Schrift für Text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Futuristische/Stylische Hellblau-Palette */
+        :root {
+            --color-primary: #00bcd4; /* Bright Cyan */
+            --color-secondary: #00838f; /* Dark Teal */
+            --color-background: #e0f7fa; /* Very Light Cyan */
+            --color-text: #263238; /* Dunkelgrau */
+            --color-success: #43a047; /* Grün für Korrekt */
+            --color-error: #e53935; /* Rot für Fehler */
+            --color-card: #ffffff; /* Weiße Kartenbasis */
+            --shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--color-background) 0%, var(--color-primary) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-container {
+            background: var(--color-card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            width: 95%;
+            margin-top: 5vh;
+            border: 1px solid var(--color-primary);
+        }
+
+        .title {
+            font-family: 'Caveat', cursive;
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+            text-align: center; 
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+        }
+
+        .instructions {
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text);
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        
+        /* MENU STYLING */
+        #menuScreen {
+            text-align: center;
+        }
+
+        .difficulty-group {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            background-color: var(--color-background);
+        }
+
+        .difficulty-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .menu-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .task-button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 15px 5px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-button:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* AUFGABEN-STYLING (TASK SCREEN) */
+        #taskScreen {
+            display: none;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .task-title-detail {
+            font-size: 1.6em;
+            color: var(--color-secondary);
+            font-weight: 700;
+        }
+
+        .back-button {
+            background-color: #9e9e9e; /* Grau */
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        /* LÜCKENTEXT STYLING (wie im vorherigen Code) */
+        .exercise-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exercise-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .exercise-item:last-child {
+            border-bottom: none;
+        }
+
+        .number {
+            font-weight: bold;
+            color: var(--color-secondary);
+            font-size: 1.2em;
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        .sentence {
+            flex-grow: 1;
+            padding-right: 10px;
+            line-height: 1.6;
+        }
+
+        .gap-input {
+            width: 150px;
+            padding: 8px 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.2s;
+            margin-right: 15px;
+        }
+
+        .gap-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+        }
+        
+        .hint {
+            font-weight: bold;
+            color: #777;
+            font-size: 1.1em;
+            width: 120px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        /* CHECK BUTTON & FEEDBACK */
+        .controls {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .check-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .check-button:hover {
+            background-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .result-message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .result-message.success {
+            background-color: #e8f5e9; 
+            color: var(--color-success);
+        }
+
+        .result-message.failure {
+            background-color: #fbe9e7;
+            color: var(--color-error);
+        }
+
+        /* LÖSUNGSANZEIGE */
+        .show-solution {
+            text-decoration: underline;
+            color: var(--color-primary);
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        
+        .correct-answer {
+            color: var(--color-success);
+            font-weight: bold;
+            margin-left: 10px;
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="main-container">
+        <h1 class="title">Word Formation Challenge – Unit 1</h1>
+        <p class="instructions">Use the word given in capitals at the end of the line to form a word of the same word family that fits in the gap (___). <strong>Only type the word you formed.</strong></p>
+
+        <!-- MENU SCREEN -->
+        <div id="menuScreen">
+            
+            <div class="difficulty-group">
+                <div class="difficulty-title">Beginner (Tasks 1-4)</div>
+                <div class="menu-buttons-grid">
+                    <button class="task-button" onclick="loadTask(1)">Task 1</button>
+                    <button class="task-button" onclick="loadTask(2)">Task 2</button>
+                    <button class="task-button" onclick="loadTask(3)">Task 3</button>
+                    <button class="task-button" onclick="loadTask(4)">Task 4</button>
+                </div>
+            </div>
+
+            <div class="difficulty-group">
+                <div class="difficulty-title">Intermediate (Tasks 5-8)</div>
+                <div class="menu-buttons-grid">
+                    <button class="task-button" onclick="loadTask(5)">Task 5</button>
+                    <button class="task-button" onclick="loadTask(6)">Task 6</button>
+                    <button class="task-button" onclick="loadTask(7)">Task 7</button>
+                    <button class="task-button" onclick="loadTask(8)">Task 8</button>
+                </div>
+            </div>
+
+            <div class="difficulty-group">
+                <div class="difficulty-title">Expert (Tasks 9-10)</div>
+                <div class="menu-buttons-grid">
+                    <button class="task-button" onclick="loadTask(9)">Task 9</button>
+                    <button class="task-button" onclick="loadTask(10)">Task 10</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TASK SCREEN -->
+        <div id="taskScreen">
+            <div class="task-header">
+                <button class="back-button" onclick="showMenu()">← Zurück zur Auswahl</button>
+                <div class="task-title-detail" id="currentTaskTitle">Task X - Level Y</div>
+            </div>
+
+            <ul class="exercise-list" id="exerciseList">
+                <!-- Exercises will be generated here -->
+            </ul>
+
+            <div class="controls">
+                <button class="check-button" onclick="checkAllAnswers()">Prüfen</button>
+                <span class="show-solution" id="solutionButton" onclick="toggleSolutions()">Lösungen anzeigen</span>
+                <div class="result-message" id="resultMessage" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // #######################################################
+        // 1. ÜBUNGSDATEN (10 Tasks × 7 Lücken = 70 Übungen)
+        //    Satz enthält '___' als Platzhalter; am Satzende steht das HINWEISWORT (GROSS)
+        // #######################################################
+        const allTasks = {
+            // --- BEGINNER TASKS (1-4) ---
+            1: {
+                level: "Beginner",
+                exercises: [
+                    { id:1, sentence:"The research team planned an ___ of the region before they published their report.", hint:"EXPLORE", answer:"exploration" },
+                    { id:2, sentence:"The zoo has several ___ that can imitate speech.", hint:"PARROT", answer:"parrots" },
+                    { id:3, sentence:"On the farm we saw a mother ___ with her joey.", hint:"KANGAROO", answer:"kangaroo" },
+                    { id:4, sentence:"A huge ___ rested on the river bank.", hint:"CROCODILE", answer:"crocodile" },
+                    { id:5, sentence:"The Tasmanian ___ is a very unusual animal in Australia.", hint:"DEVIL", answer:"devil" },
+                    { id:6, sentence:"They rode a ___ across the sand dunes.", hint:"CAMEL", answer:"camel" },
+                    { id:7, sentence:"He loves exploring Australia’s ___ on long hikes.", hint:"OUTBACK", answer:"outback" }
+                ]
+            },
+            2: {
+                level: "Beginner",
+                exercises: [
+                    { id:1, sentence:"She applied insect ___ to avoid bites when camping.", hint:"INSECT", answer:"repellent" },
+                    { id:2, sentence:"Asia is the largest ___ on Earth.", hint:"CONTINENT", answer:"continent" },
+                    { id:3, sentence:"The prisoner was a convicted ___ found guilty of theft.", hint:"CONVICT", answer:"convict" },
+                    { id:4, sentence:"We snorkelled above the colourful ___ of the reef.", hint:"CORAL", answer:"coral" },
+                    { id:5, sentence:"The witness gave a moving ___ in court.", hint:"TESTIMONY", answer:"testimony" },
+                    { id:6, sentence:"He felt a painful ___ after the insect sting.", hint:"BITE", answer:"bite" },
+                    { id:7, sentence:"For diving we tried both ___ and scuba-diving equipment.", hint:"SNORKELLING", answer:"snorkelling" }
+                ]
+            },
+            3: {
+                level: "Beginner",
+                exercises: [
+                    { id:1, sentence:"We must ___ the injured person to a safe place.", hint:"MOVE", answer:"move" },
+                    { id:2, sentence:"The local ___ supports many cultural events.", hint:"COMMUNITY", answer:"community" },
+                    { id:3, sentence:"Parents often ___ their children with care.", hint:"BRING", answer:"bring" },
+                    { id:4, sentence:"After the storm many families needed ___ from the council.", hint:"WELFARE", answer:"welfare" },
+                    { id:5, sentence:"They separated the groups to ___ the discussion.", hint:"DIRECT", answer:"direct" },
+                    { id:6, sentence:"A small ___ looked after the toddlers during the day.", hint:"NURSERY", answer:"nursery" },
+                    { id:7, sentence:"Life ___ has increased in many countries in recent decades.", hint:"EXPECTANCY", answer:"expectancy" }
+                ]
+            },
+            4: {
+                level: "Beginner",
+                exercises: [
+                    { id:1, sentence:"The doctor warned that some jellyfish carry dangerous ___.", hint:"VENOM", answer:"venom" },
+                    { id:2, sentence:"A small ___ crawled across the path.", hint:"SNAIL", answer:"snail" },
+                    { id:3, sentence:"They keep chickens in the ___ behind the house.", hint:"BACKYARD", answer:"backyard" },
+                    { id:4, sentence:"Carry a towel — the sand is very ___.", hint:"HOT", answer:"hot" },
+                    { id:5, sentence:"If you get bitten, use a ___ to remove the sting.", hint:"TWEEZERS", answer:"tweezers" },
+                    { id:6, sentence:"They turned off the engine ___ when rescuers arrived.", hint:"IMMEDIATE", answer:"immediately" },
+                    { id:7, sentence:"He kept some ___ in the kitchen for salad dressing.", hint:"VINEGAR", answer:"vinegar" }
+                ]
+            },
+
+            // --- INTERMEDIATE TASKS (5-8) ---
+            5: {
+                level: "Intermediate",
+                exercises: [
+                    { id:1, sentence:"Can you ___ the suspect from the CCTV footage?", hint:"IDENTIFY", answer:"identify" },
+                    { id:2, sentence:"Aboriginal art often tells stories from the ___.", hint:"DREAM", answer:"dreamtime" },
+                    { id:3, sentence:"The museum asked schools to ___ artifacts to the exhibition.", hint:"DONATE", answer:"donate" },
+                    { id:4, sentence:"The charity praised the community’s ___ to help refugees.", hint:"SUPPORT", answer:"support" },
+                    { id:5, sentence:"We need to ___ cultural differences to live together peacefully.", hint:"INTEGRATE", answer:"integrate" },
+                    { id:6, sentence:"Her kind words gave him great ___.", hint:"ENCOURAGE", answer:"encouragement" },
+                    { id:7, sentence:"They ran a successful ___ to stop the factory.", hint:"CAMPAIGN", answer:"campaign" }
+                ]
+            },
+            6: {
+                level: "Intermediate",
+                exercises: [
+                    { id:1, sentence:"Because of the injury he experienced temporary ___.", hint:"PARALYSIS", answer:"paralysis" },
+                    { id:2, sentence:"People often show ___ when they are uncertain.", hint:"DOUBT", answer:"doubt" },
+                    { id:3, sentence:"The council introduced a new recycling ___.", hint:"POLICY", answer:"policy" },
+                    { id:4, sentence:"He realized the ___ of his mistake only later.", hint:"REALIZE", answer:"realization" },
+                    { id:5, sentence:"The local ___ meets to discuss town issues.", hint:"COUNCIL", answer:"council" },
+                    { id:6, sentence:"After the accident she felt a deep ___.", hint:"LOSS", answer:"loss" },
+                    { id:7, sentence:"The ___ of the project was completed ahead of schedule.", hint:"PROJECT", answer:"project" }
+                ]
+            },
+            7: {
+                level: "Intermediate",
+                exercises: [
+                    { id:1, sentence:"They must ___ harmful chemicals from the water.", hint:"REMOVE", answer:"remove" },
+                    { id:2, sentence:"Long walking improves your ___ and fitness.", hint:"ENDURE", answer:"endurance" },
+                    { id:3, sentence:"The teacher asked for a short ___ of the chapter.", hint:"SUMMARY", answer:"summary" },
+                    { id:4, sentence:"He showed great ___ when teaching the students.", hint:"FRIEND", answer:"friendliness" },
+                    { id:5, sentence:"Use the ___ to protect your teeth during sport.", hint:"MOUTHGUARD", answer:"mouthguard" },
+                    { id:6, sentence:"If a jellyfish stings you, don't ___ in panic.", hint:"REACT", answer:"react" },
+                    { id:7, sentence:"The successful rescue was a result of good ___. COORDINATE", hint:"COORDINATE", answer:"coordination" }
+                ]
+            },
+            8: {
+                level: "Intermediate",
+                exercises: [
+                    { id:1, sentence:"We must consider the long-term ___ of the decision.", hint:"CONSEQUENCE", answer:"consequences" },
+                    { id:2, sentence:"The new exhibition was very ___.", hint:"INFORM", answer:"informative" },
+                    { id:3, sentence:"The doctor confirmed the patient’s ___.", hint:"DIAGNOSE", answer:"diagnosis" },
+                    { id:4, sentence:"He returned with ___ and patience after the incident.", hint:"CALM", answer:"calmness" },
+                    { id:5, sentence:"They measured the ___ of the wood beam.", hint:"LENGTH", answer:"length" },
+                    { id:6, sentence:"Her ___ was obvious when she refused the offer.", hint:"DECIDE", answer:"decision" },
+                    { id:7, sentence:"The ___ of the animal's fur was soft.", hint:"FUR", answer:"furry" }
+                ]
+            },
+
+            // --- EXPERT TASKS (9-10) ---
+            9: {
+                level: "Expert",
+                exercises: [
+                    { id:1, sentence:"Researchers published a detailed ___ on coral reef decline.", hint:"ANALYSE", answer:"analysis" },
+                    { id:2, sentence:"The politician's speech was full of ___ arguments.", hint:"PERSUADE", answer:"persuasive" },
+                    { id:3, sentence:"The museum displayed a rare ___ from the 18th century.", hint:"ART", answer:"artifact" },
+                    { id:4, sentence:"The study examines the ___ between culture and identity.", hint:"RELATE", answer:"relationship" },
+                    { id:5, sentence:"He built a career on careful ___ and research.", hint:"INVESTIGATE", answer:"investigation" },
+                    { id:6, sentence:"The emergency team acted with great ___.", hint:"HERO", answer:"heroism" },
+                    { id:7, sentence:"Understanding complex data requires deep ___.", hint:"INSIGHT", answer:"insight" }
+                ]
+            },
+            10: {
+                level: "Expert",
+                exercises: [
+                    { id:1, sentence:"The city's ___ system failed during the storm.", hint:"TRANSPORT", answer:"transportation" },
+                    { id:2, sentence:"Her ___ to the community was recognized with an award.", hint:"CONTRIBUTE", answer:"contribution" },
+                    { id:3, sentence:"The paper critiques the ___ of modern development.", hint:"ETHIC", answer:"ethics" },
+                    { id:4, sentence:"A careful ___ was required to interpret the ancient script.", hint:"TRANSLATE", answer:"translation" },
+                    { id:5, sentence:"The government announced new ___ to improve health care.", hint:"POLICY", answer:"policies" },
+                    { id:6, sentence:"Long-term projects demand sustained ___.", hint:"FINANCE", answer:"financing" },
+                    { id:7, sentence:"Their main ___ is to protect endangered species.", hint:"MISSION", answer:"mission" }
+                ]
+            }
+        };
+
+        let currentTaskData = [];
+        let currentTaskID = 0;
+        
+        const menuScreen = document.getElementById('menuScreen');
+        const taskScreen = document.getElementById('taskScreen');
+        const exerciseList = document.getElementById('exerciseList');
+        const currentTaskTitle = document.getElementById('currentTaskTitle');
+        const resultMessage = document.getElementById('resultMessage');
+
+        // #######################################################
+        // 2. STEUERUNG
+        // #######################################################
+        
+        function showMenu() {
+            menuScreen.style.display = 'block';
+            taskScreen.style.display = 'none';
+            resultMessage.style.display = 'none';
+        }
+
+        function loadTask(taskID) {
+            currentTaskID = taskID;
+            const task = allTasks[taskID];
+            currentTaskData = task.exercises;
+            
+            currentTaskTitle.textContent = `Task ${taskID} - ${task.level}`;
+            
+            // Rendering: ersetzt '___' durch Inputfeld
+            exerciseList.innerHTML = currentTaskData.map(ex => `
+                <li class="exercise-item">
+                    <span class="number">${ex.id}.</span>
+                    <span class="sentence">${ex.sentence.replace('___', `<input type="text" id="input-${ex.id}" class="gap-input" data-id="${ex.id}">`)}</span>
+                    <span class="hint">${ex.hint}</span>
+                    <span id="solution-${ex.id}" class="correct-answer">(${ex.answer})</span>
+                </li>
+            `).join('');
+
+            // Ansicht wechseln und Lösungen verstecken
+            menuScreen.style.display = 'none';
+            taskScreen.style.display = 'block';
+            toggleSolutions(true); // Versteckt Lösungen beim Start des Tasks
+            resultMessage.style.display = 'none';
+        }
+
+        // #######################################################
+        // 3. LOGIK UND PRÜFUNG
+        // #######################################################
+
+        function checkAllAnswers() {
+            let correctCount = 0;
+            const totalCount = currentTaskData.length;
+
+            currentTaskData.forEach(ex => {
+                const inputElement = document.getElementById(`input-${ex.id}`);
+                const userAnswer = inputElement ? inputElement.value.trim().toLowerCase() : "";
+                const correctAnswer = ex.answer.toLowerCase();
+                
+                // Falls Inputfeld fehlt (soll nicht passieren), überspringen
+                if (!inputElement) return;
+
+                // Styling zurücksetzen
+                inputElement.style.borderColor = '#ccc';
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    inputElement.style.borderColor = varColorSuccess;
+                } else if (userAnswer.length > 0) {
+                    inputElement.style.borderColor = varColorError;
+                }
+            });
+
+            // Ergebnis anzeigen
+            resultMessage.style.display = 'block';
+            resultMessage.textContent = `Ergebnis für Task ${currentTaskID}: ${correctCount} von ${totalCount} korrekt.`;
+
+            if (correctCount === totalCount) {
+                resultMessage.className = 'result-message success';
+                resultMessage.textContent = `Perfekt! Task ${currentTaskID} vollständig korrekt gelöst.`;
+            } else {
+                resultMessage.className = 'result-message failure';
+            }
+        }
+        
+        function toggleSolutions(hideOnly = false) {
+            const solutionSpans = document.querySelectorAll('.correct-answer');
+            const button = document.getElementById('solutionButton');
+            
+            if (solutionSpans.length === 0) return;
+
+            if (hideOnly) {
+                solutionSpans.forEach(span => span.style.display = 'none');
+                button.textContent = 'Lösungen anzeigen';
+                return;
+            }
+
+            // Toggle: wenn verborgen → zeigen; sonst verbergen
+            const isHidden = solutionSpans[0].style.display === 'none' || solutionSpans[0].style.display === '';
+            if (isHidden) {
+                solutionSpans.forEach(span => span.style.display = 'inline');
+                button.textContent = 'Lösungen verbergen';
+            } else {
+                solutionSpans.forEach(span => span.style.display = 'none');
+                button.textContent = 'Lösungen anzeigen';
+            }
+        }
+
+        // #######################################################
+        // 4. INITIALISIERUNG
+        // #######################################################
+        
+        let varColorSuccess, varColorError;
+
+        window.onload = () => {
+             // Lädt die CSS-Variablen für die JavaScript-Logik
+             const rootStyles = getComputedStyle(document.documentElement);
+             varColorSuccess = rootStyles.getPropertyValue('--color-success').trim() || '#43a047';
+             varColorError = rootStyles.getPropertyValue('--color-error').trim() || '#e53935';
+             
+             showMenu(); // Startet mit dem Menü
+        }
+    </script>
+</body>
+</html>
